@@ -1,0 +1,40 @@
+[package]
+name = "riffluma"
+version = "2.2.1"
+edition = "2024"
+publish = false
+description = "Turn audio into MP4 videos with sound-reactive visuals"
+repository = "https://github.com/wericool/riffluma"
+
+[[bin]]
+name = "RiffLuma"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+ab_glyph = "0.2"
+bytemuck = "1"
+cpal = "0.15.3"
+eframe = { version = "=0.33.3", default-features = false, features = ["glow","accesskit"] }
+flate2 = "1"
+image = { version = "0.25", default-features = false, features = ["png","jpeg","webp","gif","bmp","ico"] }
+memmap2 = "0.9"
+microfft = { version = "0.6", features = ["size-2048"] }
+rfd = { version = "0.15", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tempfile = "3"
+tiny-skia = { version = "0.11", default-features = false, features = ["std","simd"] }
+unicode-segmentation = "1"
+
+[build-dependencies]
+embed-resource = "3"
+
+[dev-dependencies]
+winit = { version = "=0.30.13", default-features = false }
+
+[profile.release]
+opt-level = "s"
+lto = "thin"
+strip = true
+codegen-units = 1
